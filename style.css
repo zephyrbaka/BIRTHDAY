@@ -1,0 +1,76 @@
+:root {
+  --bg: #fff0f3;
+  --card: #ffffff;
+  --pink-light: #ffc2d1;
+  --pink-mid: #ff8fa3;
+  --pink-dark: #ff4d6d;
+  --text: #8b5e68;
+  --shadow: 0 10px 30px rgba(255, 143, 163, 0.2);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: 'Fredoka', sans-serif;
+  background: linear-gradient(135deg, #fff5f7, #ffe0e6, #fff0f3);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.card {
+  background: var(--card); border-radius: 25px; padding: 30px;
+  box-shadow: var(--shadow); text-align: center; max-width: 500px; width: 90%;
+  margin: 40px auto; transition: transform 0.3s ease;
+}
+.card:hover { transform: translateY(-5px); }
+
+.btn {
+  background: linear-gradient(135deg, var(--pink-mid), var(--pink-dark));
+  color: white; border: none; padding: 15px 35px;
+  font-family: 'Fredoka', sans-serif; font-size: 1.1rem;
+  border-radius: 50px; cursor: pointer; margin: 10px;
+  box-shadow: var(--shadow); transition: all 0.3s ease;
+  display: inline-flex; align-items: center; gap: 8px;
+  text-decoration: none;
+}
+.btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 12px 25px rgba(255, 143, 163, 0.4); }
+.btn:active { transform: scale(0.95); }
+.btn.btn-secondary { background: white; color: var(--pink-dark); border: 2px solid var(--pink-light); }
+
+.hero-img {
+  width: 140px; height: 140px; border-radius: 50%;
+  background: var(--pink-light); border: 4px solid white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; margin: 20px auto; box-shadow: var(--shadow);
+  animation: float 3s ease-in-out infinite;
+}
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-15px)} }
+
+.flip-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; width: 90%; max-width: 600px; margin: 20px auto; }
+.flip-card { perspective: 1000px; height: 160px; cursor: pointer; }
+.flip-inner { position: relative; width: 100%; height: 100%; transition: transform 0.6s; transform-style: preserve-3d; border-radius: 15px; box-shadow: var(--shadow); }
+.flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+.flip-front, .flip-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; display: flex; align-items: center; justify-content: center; flex-direction: column; padding: 10px; text-align: center; }
+.flip-front { background: white; border: 2px solid var(--pink-light); }
+.flip-back { background: var(--pink-mid); color: white; transform: rotateY(180deg); }
+
+.gallery { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin: 20px 0; }
+.photo-box { width: 120px; height: 120px; background: white; border-radius: 15px; border: 3px solid var(--pink-light); cursor: pointer; transition: all 0.3s; display: flex; align-items: center; justify-content: center; font-size: 2rem; box-shadow: var(--shadow);}
+.photo-box:hover { transform: scale(1.1) rotate(3deg); z-index: 10; }
+.photo-box img { width:100%; height:100%; object-fit:cover; border-radius:12px; }
+
+.envelope { width: 200px; height: 120px; background: var(--pink-light); border-radius: 10px; position: relative; cursor: pointer; transition: transform 0.3s; margin: 20px auto; }
+.envelope:hover { transform: scale(1.05); }
+.letter { max-height:0; overflow:hidden; transition: max-height 0.8s ease; background:white; padding:0 20px; border-radius:15px; margin-top:15px; }
+.letter.open { max-height:300px; padding:20px; }
+
+.floating { position: fixed; pointer-events: none; z-index: 1000; animation: rise 4s linear forwards; }
+@keyframes rise { 0%{transform:translateY(0) rotate(0);opacity:1} 100%{transform:translateY(-100vh) rotate(360deg);opacity:0} }
+
+.music-btn { position: fixed; top: 20px; right: 20px; z-index: 1001; background: white; width: 45px; height: 45px; border-radius: 50%; border: 2px solid var(--pink-light); cursor: pointer; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow); }
+
+@media(max-width:600px){
+  .flip-grid{grid-template-columns:repeat(2,1fr);}
+  .photo-box{width:90px;height:90px;}
+}
